@@ -2,7 +2,7 @@
 
 vee is a small command-line weblog and Gopher phlog publisher. Write in an editor or pipe text into it; your posts remain ordinary files. There is no database, web application, or mandatory configuration. The publisher is shell code; Perl is used for development tests only.
 
-This wiki documents the 2.0 implementation merged into [the source repository](https://github.com/oodler577/vee). It describes actual behavior, including limitations where older comments or help text are optimistic. It does not imply that a release tag has been created.
+This wiki documents the 2.0 implementation merged into [the source repository](https://github.com/oodler577/vee). It describes actual behavior, including limitations where older comments or help text are optimistic. The stable [v2.0 release](https://github.com/oodler577/vee/releases/tag/v2.0) includes downloadable install.sh and uninstall.sh assets.
 
 ## Start here
 

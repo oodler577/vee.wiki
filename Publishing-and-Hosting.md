@@ -14,7 +14,7 @@ The host must support the generated map convention and the `phlogsrc` symlink (o
 
 Changing the public hostname/port is normally server-side because generated records use local selectors. Moving the map into another menu directory can change how relative selectors resolve. Test after relocating it rather than guessing.
 
-## vee-publish configuration and current limitation
+## Configure vee-publish
 
 Keep the helper's config separate from the blog-local `.veerc` to avoid the two meanings of DIR:
 
@@ -35,15 +35,15 @@ Replace the destination with your own account/path. The helper requires local rs
 
 ## What the helper copies and excludes
 
-The selected rsync flags are `-ptuvPzh --stats -e ssh`, with a source trailing slash and explicit excludes for `.vee.lock/`, `.vee-recovery/`, `.veerc`, and `.git/`.
+The selected rsync flags are `-rlptuvPzh --stats -e ssh`, with a source trailing slash and explicit excludes for `.vee.lock/`, `.vee-recovery/`, `.veerc`, and `.git/`.
 
 - Hidden `.vee/` is included; the raw source is intentionally part of vee's publication layout.
 - Other files in the publication root, including logs, hooks, backups, or unrelated hidden files, may also be uploaded. Keep unrelated private files elsewhere or use a deliberately tailored upload command.
 - `-u` skips remote files newer than their local equivalents; unexpected remote edits can therefore affect updates.
 - There is no `--delete`, so remote files can remain after local purge.
-- There is no symlink-preservation flag `-l`. The helper may skip the Gopher `phlogsrc` link rather than deploy it. Verify or create it on the host, or use a transfer command explicitly preserving links.
+- Recursive transfer and symlink preservation are enabled. The Gopher `phlogsrc` link is copied as a symlink; the destination server must still permit its use.
 
-**In the current 2.0 code, the helper also omits `-r`, so it does not recursively copy the directory source. Use the direct command below for actual full-blog deployment.** The helper interface is documented for completeness; it is not an atomic deployment system or a full mirror manager.
+The v2.0 release corrects the missing recursive/symlink flags in earlier development snapshots. The helper is not an atomic deployment system or a full mirror manager.
 
 ## Direct rsync with symlink preservation
 
@@ -53,7 +53,7 @@ For a host where preserving the Gopher link is appropriate, this is an alternati
 rsync -av --exclude='.veerc' --exclude='.git/' --exclude='.vee.lock/' --exclude='.vee-recovery/' "$HOME/sites/my-vee/" user@example.org:/srv/www/my-vee/
 ```
 
-Review the path and excludes for your layout. `-a` preserves symlinks and other attributes, unlike the helper's current flag set. The command still does not delete remote-only files. Do not casually add `--delete` to a shared destination; a mirror-deletion policy needs its own deliberate scope and review.
+Review the path and excludes for your layout. `-a` selects archive behavior, including symlink preservation. The helper also preserves symlinks, with a narrower explicit flag set. The command still does not delete remote-only files. Do not casually add `--delete` to a shared destination; a mirror-deletion policy needs its own deliberate scope and review.
 
 ## When to upload
 

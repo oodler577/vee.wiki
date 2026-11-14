@@ -5,14 +5,14 @@
 Run these as your normal user:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/oodler577/vee/master/install.sh -o install.sh
+curl -fsSL https://github.com/oodler577/vee/releases/download/v2.0/install.sh -o install.sh
 sh install.sh
 ```
 
 The default destination is `$HOME/.local/bin`. No sudo, Git, build step, or Perl is required. The standalone installer needs `curl` or `wget` to retrieve the six commands. To obtain the installer with wget instead:
 
 ```sh
-wget -O install.sh https://raw.githubusercontent.com/oodler577/vee/master/install.sh
+wget -O install.sh https://github.com/oodler577/vee/releases/download/v2.0/install.sh
 sh install.sh
 ```
 
@@ -81,10 +81,10 @@ VEE_REF can be a branch, tag that actually exists, or commit SHA. It applies to 
 
 Re-run the installer to replace all six commands. It fetches/copies and syntax-checks everything before replacements begin. A download failure leaves the previous commands intact. A filesystem failure during final replacements may leave a partial update; correct the error and rerun. Existing destination directories and symlinks are refused rather than overwritten.
 
-The complementary uninstaller is available on the `release/2.0` branch while that addition awaits merging into master:
+The complementary uninstaller is attached to the [v2.0 GitHub release](https://github.com/oodler577/vee/releases/tag/v2.0):
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/oodler577/vee/release/2.0/uninstall.sh -o uninstall.sh
+curl -fsSL https://github.com/oodler577/vee/releases/download/v2.0/uninstall.sh -o uninstall.sh
 sh uninstall.sh --dry-run
 sh uninstall.sh
 ```

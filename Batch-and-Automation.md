@@ -56,7 +56,7 @@ vee -b -U -g -f none -t 'Automated post' < "$HOME/notes/entry.txt"
 rsync -av --exclude='.veerc' --exclude='.git/' --exclude='.vee.lock/' --exclude='.vee-recovery/' ./ user@example.org:/srv/www/my-vee/
 ```
 
-This direct rsync example preserves directories and symlinks; it requires rsync and working SSH access. It performs an upload when run, so adapt the destination to your own host. See [Publishing and hosting](Publishing-and-Hosting), including the current convenience-helper limitation.
+This direct rsync example preserves directories and symlinks; it requires rsync and working SSH access. It performs an upload when run, so adapt the destination to your own host. See [Publishing and hosting](Publishing-and-Hosting) for the convenience helper and its transfer policy.
 
 ## Failures and overlap
 

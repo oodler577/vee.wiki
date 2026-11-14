@@ -13,7 +13,7 @@
 | Public files still inaccessible after `-U` | Check parent/store permissions; the store can be created before the requested umask is applied |
 | Permission question in automation | Supply explicit appropriate `-U`/`-u` or configured umask |
 | Menu works but text item fails | Verify phlogsrc, relative selectors, permissions, and server policy |
-| vee-publish skips directories or phlogsrc | Current helper omits recursive/symlink flags; use the direct rsync recipe in [Publishing and hosting](Publishing-and-Hosting) |
+| vee-publish skips directories or phlogsrc | Update from an older development snapshot to v2.0; inspect transfer errors and the destination server's symlink policy in [Publishing and hosting](Publishing-and-Hosting) |
 | Web index works but post fails | Host may omit/block `.vee/`; inspect deployed contents and post URL |
 | Literal `$TITLE` in template | Templates are copied; use shell renderers for dynamic values |
 | Hook seems to receive wrong data | `$1` is mode, not filename; hooks are not stdin filters |

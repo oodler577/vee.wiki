@@ -85,8 +85,8 @@ Inspect the recovered file before using it. Its simpler markup lacks the default
 | `-v` | Print source/destination information |
 | `-h` | Help |
 
-It reads `~/.veerc`, or the file selected by `VEE_PUBLISH_CONFIG`. In that helper config, DIR is the **whole publication root**, not `.vee`. Its source is the complete root. It excludes `.veerc`, `.git/`, `.vee.lock/`, and `.vee-recovery/`, and uses rsync over SSH. **Current 2.0 limitation:** its flag set omits recursive transfer (`-r`) as well as symlink preservation (`-l`). With a directory source it cannot be relied on to deploy a complete blog. Use the direct rsync recipe on [Publishing and hosting](Publishing-and-Hosting) for a working full-directory deployment.
+It reads `~/.veerc`, or the file selected by `VEE_PUBLISH_CONFIG`. In that helper config, DIR is the **whole publication root**, not `.vee`. It recursively copies the root contents, preserves symlinks (including phlogsrc), and excludes `.veerc`, `.git/`, `.vee.lock/`, and `.vee-recovery/`.
 
-It does not use rsync `--delete`; removing a local post does not automatically delete a previously uploaded remote file. Review remote cleanup separately. It also does not preserve symlinks because `-l` is not selected; do not assume `phlogsrc` is transferred correctly by the helper. Verify/create the required Gopher link on the destination. See [Publishing and hosting](Publishing-and-Hosting) for details and a direct rsync alternative.
+The release's corrected rsync flags are `-rlptuvPzh --stats -e ssh`. Earlier development snapshots omitted recursive/symlink flags; install the v2.0 release rather than those snapshots. There is no rsync `--delete`, so removing a local post does not automatically delete its remote copy. See [Publishing and hosting](Publishing-and-Hosting) for configuration and deployment details.
 
 All tools use line-oriented paths. Spaces are supported in normal pathname modes; newline/tab-containing filenames are outside the interface's guarantees.

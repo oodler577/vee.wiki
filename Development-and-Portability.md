@@ -41,7 +41,7 @@ Extended tests add seeded input, larger rebuilds, concurrent writers, and interr
 | FreeBSD VM | Actual FreeBSD shell/userland |
 | Static job | ShellCheck warning-level checks and shell syntax checks, including installer |
 
-Different shells on Linux are not a substitute for real BSD utilities. Actions are pinned to commit IDs and workflow tokens are read-only. The normal workflow runs on pushes and pull requests; its dash job also runs extended regressions. A separate manual/weekly workflow runs several seeds. Scheduled workflows become active according to GitHub's default-branch workflow behavior.
+Different shells on Linux are not a substitute for real BSD utilities. Actions are pinned to commit IDs. Portability and stress workflows use read-only tokens; the final release-publishing job alone requests contents write permission to attach assets and publish. The normal workflow runs on pushes and pull requests; its dash job also runs extended regressions. A separate manual/weekly workflow runs several seeds. Scheduled workflows become active according to GitHub's default-branch workflow behavior.
 
 CI checks the environments available for that run. The matrix is not a claim of historical Bourne-shell compatibility or support for every server's gophermap dialect. Consult [current runs](https://github.com/oodler577/vee/actions), not a permanently hard-coded green badge assertion.
 
@@ -55,6 +55,12 @@ perltidy -l 500 t/*.t t/lib/*.pm xt/*.t sample-hooks/*.pl
 The perltidy command writes formatted output according to perltidy's normal options; add your preferred in-place/backup options when intentionally updating files. The project preference is a 500-column maximum. Avoid formatting shell code with perltidy.
 
 Add a regression case for each corrected defect. Preserve stored raw data, extension interfaces, existing filenames, and source attribution. Keep optional rendering/upload programs optional; new test tooling must not silently become a publisher dependency.
+
+## Publishing a release
+
+The tag-triggered Release workflow reuses the full portability matrix. A successful final job creates a draft release, uploads `install.sh` and `uninstall.sh`, and publishes it as the latest release. The tag must be reachable from master, its version must match `vee -v`, and `docs/releases/TAG.md` must exist. A previously published release is not silently overwritten.
+
+Before tagging, update the standalone installer's pinned runtime commit to the intended tested code, prepare version-specific notes and download links, and merge the intended source into master. GitHub supplies the full source ZIP/tar.gz automatically; the two scripts are explicit downloadable assets. The stable [v2.0 release](https://github.com/oodler577/vee/releases/tag/v2.0) is the first use of this workflow.
 
 ## Updating the wiki
 
