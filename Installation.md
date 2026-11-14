@@ -81,12 +81,22 @@ VEE_REF can be a branch, tag that actually exists, or commit SHA. It applies to 
 
 Re-run the installer to replace all six commands. It fetches/copies and syntax-checks everything before replacements begin. A download failure leaves the previous commands intact. A filesystem failure during final replacements may leave a partial update; correct the error and rerun. Existing destination directories and symlinks are refused rather than overwritten.
 
-To remove a default install, first verify these are the commands you installed:
+The complementary uninstaller is available on the `release/2.0` branch while that addition awaits merging into master:
 
 ```sh
-ls -l "$HOME/.local/bin/vee" "$HOME/.local/bin/veels" "$HOME/.local/bin/veecat" "$HOME/.local/bin/veefind" "$HOME/.local/bin/vee-rebuild" "$HOME/.local/bin/vee-publish"
+curl -fsSL https://raw.githubusercontent.com/oodler577/vee/release/2.0/uninstall.sh -o uninstall.sh
+sh uninstall.sh --dry-run
+sh uninstall.sh
 ```
 
-Then remove those six files if desired. Removing the commands does not remove your blogs. There is no uninstall subcommand.
+`--dry-run` lists existing command paths without removing them. The default target is `~/.local/bin`, matching install.sh. Supply the **same prefix** used for installation; for example, remove a `~/bin` installation with:
 
-Next: [Getting started](Getting-Started).
+```sh
+sh uninstall.sh --prefix "$HOME"
+```
+
+A custom prefix can be combined with `--dry-run`. Relative prefixes resolve from your current working directory, just as they do during installation. `--help` prints usage. Missing commands are ignored and repeated uninstallation succeeds. The script can run from a checkout or as a standalone downloaded file and has no network, Git, or Perl dependency after downloading.
+
+Only the six named commands are removed. Blog posts, `.veerc`, templates, hooks in your blogs, recovery files, unrelated executables, installation directories, and shell startup/PATH settings are retained. The script does not search PATH or remove installations under other prefixes. Review your selected prefix before running it.
+
+Directories, symlinks (including dangling ones), or special files at command paths cause failure before any command is removed. A filesystem failure during deletion can still leave a partial uninstall; fix the error and rerun. There is no automatic backup of removed executable files; reinstall if you want the commands again.
